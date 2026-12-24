@@ -1,12 +1,12 @@
 """Layout C ("Showcase"): image-led, card-based layout in the spirit of photo-heavy interior sites.
 Full-screen hero, feature cards with icons, tall image tiles with text overlays, services grid, form.
-Run: python3 tools/build_showcase.py   (writes ../site)"""
+Run: python3 tools/build_showcase.py   (writes ../variants/white-blue)"""
 import os, shutil, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build import SITE, PLACEHOLDER as P
 
-OUT = os.path.join(HERE, '..', 'site')
+OUT = os.path.join(HERE, '..', 'variants', 'white-blue')  # previous white + logo-blue design, kept as an option
 os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
 IMGS = ['reception', 'workspace', 'villa', 'materials', 'boardroom', 'kitchen']
 SCENE = {'#1A1D22': '#F3F7FD', '#CDD2DA': '#0050B5', '#5E636D': '#8FA9D6', '#3F6FD8': '#007FE8', '#22262D': '#E8EFFA',
