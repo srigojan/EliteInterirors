@@ -395,6 +395,18 @@ f.addEventListener('submit',e=>{{e.preventDefault();if(!f.reportValidity())retur
 </body>
 </html>
 '''
-open(os.path.join(OUT, 'index.html'), 'w').write(page)
 open(os.path.join(OUT, 'style.css'), 'w').write(css)
+
+# Cache busting: stamp every local stylesheet and image link with a short hash of the file,
+# so returning visitors always get the new file when its content changes.
+import hashlib, re
+def stamp(m):
+    attr, path = m.group(1), m.group(2)
+    f = os.path.join(OUT, path)
+    if not os.path.exists(f):
+        return m.group(0)
+    h = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
+    return f'{attr}="{path}?v={h}"'
+page = re.sub(r'(src|href)="((?:img/[^"?]+)|style\.css)"', stamp, page)
+open(os.path.join(OUT, 'index.html'), 'w').write(page)
 print('built showcase')
