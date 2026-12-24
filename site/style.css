@@ -81,7 +81,7 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:15px;background:linear-gradient(180deg,transparent,rgba(12,13,16,.8))}
 /* projects */
-.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:0 auto}
 .proj{border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06);display:flex;flex-direction:column}
 .proj img,.proj .ph{aspect-ratio:1019/624;object-fit:cover;width:100%}
 .proj .ph{display:grid;place-items:center;background:var(--dark);color:#fff}

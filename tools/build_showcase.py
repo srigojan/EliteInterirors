@@ -51,27 +51,17 @@ TILES = [
 CORP = [
     ('workspace', 'Commercial fit-out', 'Complete office interiors: partitions, workstations, cabins and finishes.'),
     ('npci', 'Civil and restoration', 'Masonry, waterproofing, toilet renovation and repair of existing spaces.'),
-    ('wabag', 'Modular and joinery', 'Reception desks, storage, pantry units and custom furniture.'),
-    ('tncd', 'Ceilings and acoustics', 'Gypsum, grid and baffle ceilings, wall cladding and acoustic panels.'),
-    ('boardroom', 'Technical coordination', 'Electrical, lighting, plumbing, HVAC and life-safety works coordinated with the interior.'),
-    ('guidehouse', 'Project execution', 'Site supervision, scheduling, quality checks and handover.'),
+    ('materials', 'Modular and joinery', 'Reception desks, storage, pantry units and custom furniture.'),
+    ('boardroom', 'Ceilings and acoustics', 'Gypsum, grid and baffle ceilings, wall cladding and acoustic panels.'),
+    ('tvs', 'Technical coordination', 'Electrical, lighting, plumbing, HVAC and life-safety works coordinated with the interior.'),
+    ('reception', 'Project execution', 'Site supervision, scheduling, quality checks and handover.'),
 ]
-PROJECTS = [  # from the company portfolio; areas are as reported there
-    ('tvs', 'TVS Sundram Fasteners', 'Toilet renovation and interior fit-out', '11,000'),
-    ('guidehouse', 'Guidehouse', 'Training and meeting room renovation', '12,000'),
+PROJECTS = [  # from the company portfolio; only NPCI and TVS are shown (client decision, 24 Dec 2026)
     ('npci', 'NPCI', 'Civil and interior works', '18,000'),
-    ('wabag', 'WABAG', 'Modular works', '5,000'),
-    ('tncd', 'TNCD', 'Ceiling works', '8,000'),
-    (None, 'UST', 'Painting and finishing', '8,000'),
+    ('tvs', 'TVS Sundram Fasteners', 'Toilet renovation and interior fit-out', '11,000'),
 ]
 HOME = [('tv-unit', 'Living rooms and TV units'), ('kitchen', 'Modular kitchens'), ('wardrobe', 'Wardrobes and storage'),
         ('villa', 'Bedrooms'), ('kitchen-tall', 'Kitchen and utility storage'), ('materials', 'Lighting and finishes')]
-GALLERY = [  # recent corporate work photos from the client, Dec 2026 (no client names)
-    ('meeting-glass', 'Glass meeting room with hexagon privacy film', 'center 60%'),
-    ('round-boardroom', 'Round boardroom table with wood veneer finish', 'center'),
-    ('lounge', 'Breakout lounge with a feature ceiling', 'center'),
-    ('marble-counter', 'Fluted marble counter, during installation', 'center'),
-]
 STEPS = [('Discover and measure', 'Site visit, brief and detailed measurements.'),
          ('Plan and specify', 'Layouts, materials, drawings and an itemised BOQ.'),
          ('Construct and coordinate', 'Civil, modular, ceiling and services work on one schedule.'),
@@ -86,9 +76,6 @@ def project_cards():
         media = f'<img src="{pic(img)}" alt="{esc(client)}: {esc(scope.lower())}" width="1019" height="624" loading="lazy">' if img else f'<div class="ph"><b>{esc(client)}</b></div>'
         out.append(f'<article class="proj">{media}<div><h3>{esc(client)}</h3><p>{esc(scope)}</p><span>{area} sq ft</span></div></article>')
     return ''.join(out)
-
-def gallery():
-    return ''.join(f'<figure><img src="{pic(img)}" alt="{esc(cap)}" width="1200" height="800" loading="lazy" style="object-position:{pos}"><figcaption>{esc(cap)}</figcaption></figure>' for img, cap, pos in GALLERY)
 
 def cards(items):
     return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
@@ -176,7 +163,7 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:15px;background:linear-gradient(180deg,transparent,rgba(12,13,16,.8))}
 /* projects */
-.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:0 auto}
 .proj{border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06);display:flex;flex-direction:column}
 .proj img,.proj .ph{aspect-ratio:1019/624;object-fit:cover;width:100%}
 .proj .ph{display:grid;place-items:center;background:var(--dark);color:#fff}
@@ -281,14 +268,14 @@ page = f'''<!DOCTYPE html>
 
 <main id="top">
 <section class="hero">
-<img src="img/tncd.webp" alt="" width="1019" height="624" fetchpriority="high">
+<img src="img/npci.webp" alt="" width="1019" height="624" fetchpriority="high">
 <div>
 <h1><img class="wordmark" src="img/logo-white-720.webp" width="720" height="180" alt="Elite Interior &amp; Groups"></h1>
 <div class="tag">{SITE['tagline']}</div>
 <p class="sub">Commercial fit-out, civil and modular works for corporate offices across India, from first measurement to handover.</p>
 <a class="btn" href="#contact">Book a free site visit</a>
 </div>
-<span class="cap">TNCD reception, ceiling works by Elite</span>
+<span class="cap">NPCI, civil and interior works by Elite</span>
 </section>
 
 <section><div class="wrap">
@@ -316,18 +303,16 @@ page = f'''<!DOCTYPE html>
 <section id="corporate"><div class="wrap">
 <div class="title"><em>What we deliver</em><h2>Corporate and commercial services</h2><p>Turnkey fit-outs of up to 20,000 sq ft and individual packages, anywhere in India, with phased and after-hours work for occupied offices.</p></div>
 <div class="svcs">{svc_cards(CORP)}</div>
-<h3 class="sub-h">Recent corporate work</h3>
-<div class="gal">{gallery()}</div>
 </div></section>
 
 <section class="soft" id="projects"><div class="wrap">
-<div class="title"><em>Selected work</em><h2>Our corporate projects</h2><p>Fit-out, civil, modular and ceiling work delivered for leading companies in Chennai.</p></div>
+<div class="title"><em>Selected work</em><h2>Our corporate projects</h2><p>Civil and interior fit-out work delivered for leading companies in Chennai.</p></div>
 <div class="projs">{project_cards()}</div>
-<div class="total"><b>62,000 sq ft</b><span>of commercial interiors delivered across these projects</span></div>
+<div class="total"><b>29,000 sq ft</b><span>of commercial interiors delivered across these two projects</span></div>
 <p class="note">Areas as reported in the company portfolio.</p>
 </div></section>
 
-<section class="cta"><img src="img/boardroom.webp" alt="" width="1191" height="1684" loading="lazy"><div class="wrap">
+<section class="cta"><img src="img/sample-boardroom.svg" alt="" width="1200" height="800" loading="lazy"><div class="wrap">
 <h2>Tell us about your office or villa</h2>
 <p>Share the space, the size and the date you need it ready. We reply within one working day.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px"><a class="btn" href="tel:{SITE['phone_raw']}">Call {SITE['phone']}</a><a class="btn light" href="{SITE['whatsapp']}">WhatsApp us</a></div>
@@ -347,7 +332,7 @@ page = f'''<!DOCTYPE html>
 <section id="contact"><div class="wrap">
 <div class="title"><em>Free consultation</em><h2>Book a site visit</h2></div>
 <div class="formwrap">
-<img src="img/guidehouse.webp" alt="" width="1019" height="624" loading="lazy">
+<img src="img/kitchen.webp" alt="" width="1080" height="590" loading="lazy">
 <form id="enq" novalidate>
 <h3>Get a free design consultation</h3>
 <label>Name<input id="s-name" required autocomplete="name"></label>

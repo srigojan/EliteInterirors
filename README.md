@@ -32,6 +32,6 @@ python3 tools/build_showcase.py   # writes site/
 ## Still to do before launch
 
 - Connect the enquiry form (currently a preview that sends nothing) to a Cloudflare Pages Function that mails projects@eliteinteriorgroups.in.
-- Confirm permission to name and show the portfolio clients (TVS, Guidehouse, NPCI, WABAG, TNCD, UST).
+- Confirm permission to name and show the portfolio clients (NPCI and TVS).
 - Replace the JPEG-derived logo with the original vector file.
 - Replace the villa illustrations with real photos.
