@@ -77,6 +77,16 @@ def project_cards():
         out.append(f'<article class="proj">{media}<div><h3>{esc(client)}</h3><p>{esc(scope)}</p><span>{area} sq ft</span></div></article>')
     return ''.join(out)
 
+GALLERY = [  # recent corporate work photos from the client, Dec 2026 (no client names)
+    ('meeting-glass', 'Glass meeting room with hexagon privacy film', 'center 60%'),
+    ('round-boardroom', 'Round boardroom table with wood veneer finish', 'center'),
+    ('lounge', 'Breakout lounge with a feature ceiling', 'center'),
+    ('marble-counter', 'Fluted marble counter, during installation', 'center'),
+]
+
+def gallery():
+    return ''.join(f'<figure><img src="{pic(img)}" alt="{esc(cap)}" width="1200" height="800" loading="lazy" style="object-position:{pos}"><figcaption>{esc(cap)}</figcaption></figure>' for img, cap, pos in GALLERY)
+
 def cards(items):
     return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
 
@@ -310,9 +320,11 @@ page = f'''<!DOCTYPE html>
 <div class="projs">{project_cards()}</div>
 <div class="total"><b>29,000 sq ft</b><span>of commercial interiors delivered across these two projects</span></div>
 <p class="note">Areas as reported in the company portfolio.</p>
+<h3 class="sub-h">Recent corporate work</h3>
+<div class="gal">{gallery()}</div>
 </div></section>
 
-<section class="cta"><img src="img/sample-boardroom.svg" alt="" width="1200" height="800" loading="lazy"><div class="wrap">
+<section class="cta"><img src="img/round-boardroom.webp" alt="" width="1280" height="590" loading="lazy"><div class="wrap">
 <h2>Tell us about your office or villa</h2>
 <p>Share the space, the size and the date you need it ready. We reply within one working day.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px"><a class="btn" href="tel:{SITE['phone_raw']}">Call {SITE['phone']}</a><a class="btn light" href="{SITE['whatsapp']}">WhatsApp us</a></div>
