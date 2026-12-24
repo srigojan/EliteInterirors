@@ -57,24 +57,24 @@ WHY = [
     ('shield', 'Clean, documented handover', 'Snag review, final check of every service and a tidy handover, with support after you move in.'),
 ]
 TILES = [
-    ('workspace', 'Corporate offices', 'Workstations, cabins, collaboration areas', '#corporate'),
-    ('boardroom', 'Training and meeting', 'Boardrooms, training rooms, conference spaces', '#projects'),
+    ('ai-corporate-offices', 'Corporate offices', 'Workstations, cabins, collaboration areas', '#corporate'),
+    ('ai-training-meeting', 'Training and meeting', 'Boardrooms, training rooms, conference spaces', '#projects'),
     ('kitchen-tall', 'Premium villas', 'Homes of 3,000 sq ft and above', '#villas'),
 ]
 CORP = [
-    ('workspace', 'Commercial fit-out', 'Complete office interiors: partitions, workstations, cabins and finishes.'),
+    ('ai-commercial-fitout', 'Commercial fit-out', 'Complete office interiors: partitions, workstations, cabins and finishes.'),
     ('npci', 'Civil and restoration', 'Masonry, waterproofing, toilet renovation and repair of existing spaces.'),
-    ('materials', 'Modular and joinery', 'Reception desks, storage, pantry units and custom furniture.'),
-    ('boardroom', 'Ceilings and acoustics', 'Gypsum, grid and baffle ceilings, wall cladding and acoustic panels.'),
+    ('ai-modular-joinery', 'Modular and joinery', 'Reception desks, storage, pantry units and custom furniture.'),
+    ('ai-ceilings-acoustics', 'Ceilings and acoustics', 'Gypsum, grid and baffle ceilings, wall cladding and acoustic panels.'),
     ('lounge', 'Technical coordination', 'Electrical, lighting, plumbing, HVAC and life-safety works coordinated with the interior.'),
-    ('reception', 'Project execution', 'Site supervision, scheduling, quality checks and handover.'),
+    ('ai-project-execution', 'Project execution', 'Site supervision, scheduling, quality checks and handover.'),
 ]
 PROJECTS = [  # from the company portfolio; only NPCI and TVS are shown (client decision, 24 Dec 2026)
     ('npci', 'NPCI', 'Civil and interior works', '18,000'),
     ('tvs', 'TVS Sundram Fasteners', 'Toilet renovation and interior fit-out', '11,000'),
 ]
 HOME = [('tv-unit', 'Living rooms and TV units'), ('kitchen', 'Modular kitchens'), ('wardrobe', 'Wardrobes and storage'),
-        ('villa', 'Bedrooms'), ('kitchen-tall', 'Kitchen and utility storage'), ('materials', 'Lighting and finishes')]
+        ('ai-villa-bedroom', 'Bedrooms'), ('kitchen-tall', 'Kitchen and utility storage'), ('ai-villa-lighting', 'Lighting and finishes')]
 STEPS = [('Discover and measure', 'Site visit, brief and detailed measurements.'),
          ('Plan and specify', 'Layouts, materials, drawings and an itemised BOQ.'),
          ('Construct and coordinate', 'Civil, modular, ceiling and services work on one schedule.'),
@@ -84,8 +84,11 @@ SVC_OPTION = {'Commercial fit-out': 'Corporate office fit-out', 'Civil and resto
               'Modular and joinery': 'Modular and joinery', 'Ceilings and acoustics': 'Ceilings and finishes',
               'Technical coordination': 'Corporate office fit-out', 'Project execution': 'Corporate office fit-out'}
 
+def concept(img):
+    return '<i class="concept">Design concept</i>' if img.startswith('ai-') else ''
+
 def svc_cards(items):
-    return ''.join(f'<a class="svc" href="#contact" data-opt="{SVC_OPTION.get(t, "Corporate office fit-out")}" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><span>{t}</span><small>{d}</small><em class="go">Enquire about this &rarr;</em></a>' for img, t, d in items)
+    return ''.join(f'<a class="svc" href="#contact" data-opt="{SVC_OPTION.get(t, "Corporate office fit-out")}" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy">{concept(img)}<span>{t}</span><small>{d}</small><em class="go">Enquire about this &rarr;</em></a>' for img, t, d in items)
 
 def project_cards():
     out = []
@@ -105,7 +108,7 @@ def gallery():
     return ''.join(f'<figure><img src="{pic(img)}" alt="{esc(cap)}" width="1200" height="800" loading="lazy" style="object-position:{pos}"><figcaption>{esc(cap)}</figcaption></figure>' for img, cap, pos in GALLERY)
 
 def cards(items):
-    return ''.join(f'<a class="svc" href="#contact" data-opt="Villa" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><span>{t}</span><em class="go">Enquire about this &rarr;</em></a>' for img, t in items)
+    return ''.join(f'<a class="svc" href="#contact" data-opt="Villa" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy">{concept(img)}<span>{t}</span><em class="go">Enquire about this &rarr;</em></a>' for img, t in items)
 
 css = r'''
 :root{color-scheme:light;--dark:#0A3A8F;--bg:#FFFFFF;--soft:#F4F7FC;
@@ -177,9 +180,13 @@ header nav a:hover,header nav a.on{color:var(--acc);box-shadow:inset 0 -2px var(
 .svc{display:block;text-decoration:none;border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06)}
 .svc img{aspect-ratio:3/2;object-fit:cover;width:100%;transition:transform .5s}
 .svc:hover img{transform:scale(1.04)}
+.svc{position:relative}
+.concept{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font:normal 500 12px var(--sans);padding:3px 9px;border-radius:3px}
 .svc span{display:block;padding:16px 20px 4px;font-weight:500;font-size:18px;border-top:3px solid var(--acc)}
 .svc small{display:block;padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.svcs.plain .svc span{padding-bottom:4px}
+.svcs.plain .svc{position:relative}
+.concept{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font:normal 500 12px var(--sans);padding:3px 9px;border-radius:3px}
+.svc span{padding-bottom:4px}
 .svc .go{display:block;padding:0 20px 16px;font:normal 500 14px var(--sans);color:var(--acc)}
 .svc:hover .go{text-decoration:underline}
 .sub-h{text-align:center;font-size:clamp(24px,3vw,30px);margin:clamp(48px,6vw,72px) 0 24px}
@@ -317,7 +324,7 @@ page = f'''<!DOCTYPE html>
 
 <section class="soft" style="padding-top:clamp(56px,7vw,90px)"><div class="wrap">
 <div class="title"><em>What we do</em><h2>Spaces we create</h2></div>
-<div class="tiles">{''.join(f'<a class="tile" href="{h}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div></a>' for img, t, d, h in TILES)}</div>
+<div class="tiles">{''.join(f'<a class="tile" href="{h}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy">{concept(img)}<div><h3>{t}</h3><p>{d}</p></div></a>' for img, t, d, h in TILES)}</div>
 
 </div></section>
 
@@ -335,6 +342,7 @@ page = f'''<!DOCTYPE html>
 <section id="corporate"><div class="wrap">
 <div class="title"><em>What we deliver</em><h2>Corporate and commercial services</h2><p>Turnkey fit-outs of up to 20,000 sq ft and individual packages, anywhere in India, with phased and after-hours work for occupied offices.</p></div>
 <div class="svcs">{svc_cards(CORP)}</div>
+<p class="note">Images marked &ldquo;Design concept&rdquo; are representative visuals, not completed Elite projects.</p>
 </div></section>
 
 <section class="soft" id="projects"><div class="wrap">
@@ -354,7 +362,7 @@ page = f'''<!DOCTYPE html>
 <section id="villas"><div class="wrap">
 <div class="title"><em>For homeowners</em><h2>Premium villa interiors</h2><p>Calm, considered rooms for villas of 3,000 sq ft and above, with joinery and finishes by specialist craftsmen we supervise on site.</p></div>
 <div class="svcs plain">{cards(HOME)}</div>
-<p class="note">Bedroom and lighting images are illustrations until more villa photos are available.</p>
+<p class="note">Images marked &ldquo;Design concept&rdquo; are representative visuals, not completed Elite projects.</p>
 </div></section>
 
 <section class="soft" id="process"><div class="wrap">
