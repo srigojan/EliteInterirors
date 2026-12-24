@@ -9,8 +9,18 @@ from build import SITE, PLACEHOLDER as P
 OUT = os.path.join(HERE, '..', 'site')
 os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
 IMGS = ['reception', 'workspace', 'villa', 'materials', 'boardroom', 'kitchen']
+SCENE = {'#1A1D22': '#F3F7FD', '#CDD2DA': '#0050B5', '#5E636D': '#8FA9D6', '#3F6FD8': '#007FE8', '#22262D': '#E8EFFA',
+         '#2A2F37': '#DCE6F5', '#1E2228': '#EDF2FB', '#263247': '#D6E3F7', '#2A2E35': '#E2EAF7', '#2A3A55': '#C9DAF3',
+         '#3A3F48': '#B9CBE9', '#34465F': '#C2D4F0', '#E9D9B4': '#F7E7BF'}
 for f in [f'sample-{n}.svg' for n in IMGS]:
-    shutil.copy(os.path.join(HERE, '..', 'dist', 'img', f), os.path.join(OUT, 'img', f))
+    src = os.path.join(HERE, '..', 'dist', 'img', f)
+    if f.endswith('.svg'):  # light version of the illustration for the white site
+        t = open(src).read()
+        for i, k in enumerate(SCENE): t = t.replace(k, f'@@{i}@@').replace(k.lower(), f'@@{i}@@')
+        for i, v in enumerate(SCENE.values()): t = t.replace(f'@@{i}@@', v)
+        open(os.path.join(OUT, 'img', f), 'w').write(t)
+    else:
+        shutil.copy(src, os.path.join(OUT, 'img', f))
 LOGO2 = os.path.join(HERE, '..', 'logo')  # client's new peacock-E logo (Dec 2026), white keyed out
 for f in ['logo-white-360.webp', 'logo-white-720.webp', 'logo-colour-360.webp', 'logo-colour-720.webp', 'icon-32.png', 'icon-180.png']:
     shutil.copy(os.path.join(LOGO2, f), os.path.join(OUT, 'img', f))
@@ -91,10 +101,9 @@ def cards(items):
     return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
 
 css = r'''
-:root{color-scheme:light dark;--dark:#1E2125;--bg:light-dark(#FFFFFF,#141518);--soft:light-dark(#F4F5F7,#1C1E22);
---ink:light-dark(#22252A,#ECEBE8);--muted:light-dark(#62666E,#A8ABB2);--line:light-dark(#E4E6EA,#2D3036);--acc:#1557C0;--acc2:#0E46A3;
+:root{color-scheme:light;--dark:#0A3A8F;--bg:#FFFFFF;--soft:#F4F7FC;
+--ink:#0A3A8F;--muted:#3E5F9C;--line:#DCE6F5;--acc:#0050B5;--acc2:#003F99;--acc3:#007FE8;
 --sans:"Jost",system-ui,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip}
@@ -111,32 +120,31 @@ section{padding:clamp(64px,9vw,110px) 0}
 .title p{color:var(--muted);margin:18px auto 0;max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:3px;background:var(--acc);color:#fff;text-decoration:none;font:500 16px var(--sans);border:0;cursor:pointer}
 .btn:hover{background:var(--acc2)}
-.btn.light{background:#fff;color:var(--dark)}
+.btn.light{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 /* header over hero */
-header{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .25s}
-header.solid{background:rgba(24,26,30,.96);box-shadow:0 2px 12px rgba(0,0,0,.2)}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:76px;color:#fff}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(255,255,255,.97);transition:box-shadow .25s}
+header.solid{box-shadow:0 2px 14px rgba(10,58,143,.1)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px;color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:46px;width:auto}
-header:not(.solid) .brand{opacity:0;pointer-events:none}
 .brand{transition:opacity .25s}
 .brand b{font:600 22px/1 var(--serif);letter-spacing:.06em;display:block}
 .brand small{font-size:11px;letter-spacing:.08em;color:#C9CCD1;display:block}
 header nav{margin-left:auto;display:flex;gap:26px}
-header nav a{color:#EEE;text-decoration:none;font-size:15px;padding:10px 0}
-header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
-.menu{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:4px;min-height:44px;padding:0 14px;font:inherit}
+header nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}
+header nav a:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc3)}
+.menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;min-height:44px;padding:0 14px;font:inherit}
 /* hero */
-.hero{position:relative;min-height:min(100svh,880px);display:grid;place-items:center;text-align:center;color:#fff;padding:120px 16px 80px;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,16,19,.55),rgba(15,16,19,.7));z-index:-1}
-.hero .wordmark{width:min(640px,84vw);height:auto;margin:0 auto;filter:drop-shadow(0 2px 12px rgba(0,0,0,.35))}
-.hero h1{font-size:clamp(40px,7vw,84px);letter-spacing:.01em}
-.hero .tag{font:italic 600 clamp(26px,3.4vw,38px)/1.2 var(--serif);margin:26px 0 6px}
-.hero .tag::after{content:"";display:block;width:64px;height:2px;background:var(--acc);margin:16px auto 26px}
-.hero p.sub{color:#D5D7DB;max-width:52ch;margin:0 auto 30px}
-.hero .cap{position:absolute;left:16px;bottom:12px;font-size:12px;color:#B5B8BE}
+.hero{padding:120px 0 clamp(48px,6vw,80px);background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .wordmark{width:min(520px,100%);height:auto}
+.hero .tag{font:italic 600 clamp(26px,3.2vw,36px)/1.2 var(--serif);color:var(--acc);margin:22px 0 6px}
+.hero .tag::after{content:"";display:block;width:64px;height:2px;background:var(--acc3);margin:16px 0 22px}
+.hero p.sub{color:var(--muted);max-width:46ch;margin:0 0 28px;font-size:18px}
+.hero figure{margin:0;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(10,58,143,.16);aspect-ratio:4/3}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--ink);background:rgba(255,255,255,.9);padding:3px 10px;border-radius:3px}
 /* why */
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .why div{text-align:center;padding:36px 28px;border:1px solid var(--line);border-radius:6px;transition:transform .2s,box-shadow .2s}
@@ -146,18 +154,18 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .why p{color:var(--muted);font-size:15px;margin:0}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tile{position:relative;display:block;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none;aspect-ratio:3/4}
+.tile{position:relative;display:block;border-radius:6px;overflow:hidden;color:var(--ink);text-decoration:none;aspect-ratio:3/4;box-shadow:0 8px 24px rgba(10,58,143,.08)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .tile:hover img{transform:scale(1.05)}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(12,13,16,.85))}
-.tile div{position:absolute;left:0;right:0;bottom:0;padding:28px;z-index:1;text-align:center}
-.tile h3{font-size:30px}
+
+.tile div{position:absolute;left:14px;right:14px;bottom:14px;padding:20px 18px;z-index:1;text-align:center;background:rgba(255,255,255,.95);border-radius:5px}
+.tile h3{font-size:24px}
 .tile h3::after{content:"";display:block;width:48px;height:2px;background:var(--acc);margin:12px auto}
-.tile p{margin:0;color:#D5D7DB;font-size:15px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
 /* who */
-.who{background:var(--dark);color:#ECEBE8;text-align:center}
-.who .title h2{color:#fff}
-.who p.body{max-width:70ch;margin:0 auto 28px;color:#C3C6CC}
+.who{background:var(--soft);color:var(--ink);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.who p.body{max-width:70ch;margin:0 auto 28px;color:var(--muted)}
 /* services */
 .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .svc{display:block;text-decoration:none;border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06)}
@@ -168,15 +176,15 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .svcs.plain .svc span{padding-bottom:16px}
 .sub-h{text-align:center;font-size:clamp(24px,3vw,30px);margin:clamp(48px,6vw,72px) 0 24px}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure{margin:0;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(10,58,143,.06)}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
 .gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:15px;background:linear-gradient(180deg,transparent,rgba(12,13,16,.8))}
+.gal figcaption{padding:14px 18px;color:var(--ink);font-size:15px;border-top:3px solid var(--acc)}
 /* projects */
 .projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px;margin:0 auto}
 .proj{border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06);display:flex;flex-direction:column}
 .proj img,.proj .ph{aspect-ratio:1019/624;object-fit:cover;width:100%}
-.proj .ph{display:grid;place-items:center;background:var(--dark);color:#fff}
+.proj .ph{display:grid;place-items:center;background:var(--soft);color:var(--acc)}
 .proj .ph b{font:600 44px/1 var(--serif);letter-spacing:.08em}
 .proj div:not(.ph){padding:18px 20px 20px;border-top:3px solid var(--acc);flex:1}
 .proj h3{font-size:20px;margin-bottom:4px}
@@ -187,8 +195,8 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .total span{color:var(--muted)}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:980px;margin:36px auto 34px;text-align:left}
 .vals div{border-top:2px solid var(--acc);padding-top:14px}
-.vals h3{color:#fff;font-size:18px;margin-bottom:6px}
-.vals p{color:#C3C6CC;font-size:15px;margin:0}
+.vals h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+.vals p{color:var(--muted);font-size:15px;margin:0}
 .soft{background:var(--soft)}
 .note{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
 /* steps */
@@ -200,11 +208,11 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .steps b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}
 .steps span{display:block;font-size:14.5px;color:var(--muted);max-width:24ch;margin:0 auto}
 /* cta */
-.cta{position:relative;color:#fff;text-align:center;overflow:hidden}
+.cta{position:relative;color:var(--ink);text-align:center;overflow:hidden}
 .cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.cta::before{content:"";position:absolute;inset:0;background:rgba(15,16,19,.72);z-index:-1}
+.cta::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.88);z-index:-1}
 .cta h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
-.cta p{color:#D5D7DB}
+.cta p{color:var(--muted)}
 /* form */
 .formwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(20,24,32,.12);background:var(--bg)}
 .formwrap>img{width:100%;height:100%;object-fit:cover}
@@ -223,20 +231,21 @@ textarea{min-height:100px;resize:vertical}
 .contact svg{color:var(--acc);margin:0 auto 12px}
 .contact h3{font-size:19px;margin-bottom:6px}
 .contact p{margin:0;color:var(--muted)}
-footer{background:#16181B;color:#A9ACB2;font-size:14px;padding:44px 0 28px}
+footer{background:var(--soft);color:var(--muted);font-size:14px;padding:44px 0 28px;border-top:1px solid var(--line)}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px}
-footer a{color:#ECEBE8;text-decoration:none}
-footer h4{color:#fff;font:500 16px var(--sans);margin:0 0 10px}
+footer a{color:var(--acc);text-decoration:none}
+footer h4{color:var(--ink);font:600 16px var(--sans);margin:0 0 10px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-footer .base{border-top:1px solid #2B2E33;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+footer .base{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:9;background:#1F9D55;color:#fff;text-decoration:none;border-radius:28px;min-height:52px;padding:0 20px;display:flex;align-items:center;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media(max-width:900px){
- header nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(24,26,30,.98);flex-direction:column;gap:0;padding:6px 20px 16px}
- header nav.open{display:flex}header nav a{border-bottom:1px solid #2B2E33;padding:14px 0}
+ header nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;box-shadow:0 10px 20px rgba(10,58,143,.1);flex-direction:column;gap:0;padding:6px 20px 16px}
+ header nav.open{display:flex}header nav a{border-bottom:1px solid var(--line);padding:14px 0}
  .menu{display:block}
  .why,.svcs,.projs{grid-template-columns:1fr 1fr}
  .vals,.gal{grid-template-columns:1fr}
  .tiles,.contact{grid-template-columns:1fr}
+ .hero .wrap{grid-template-columns:1fr;text-align:center}.hero .wordmark{margin:0 auto}.hero .tag::after{margin:16px auto 22px}.hero p.sub{margin:0 auto 28px}
  .tile{aspect-ratio:16/10}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .steps li:nth-child(2)::before{display:none}
@@ -264,29 +273,28 @@ page = f'''<!DOCTYPE html>
 <meta name="claude:search" content="One-page website preview for an interior design firm in Chennai, in an image-led style: full-screen hero, icon feature cards, tall image tiles for Corporate, Commercial and Villas, a services grid, process steps and a consultation form.">
 <meta name="description" content="Turnkey corporate office interiors and premium villa interiors across India, delivered from Chennai.">
 <link rel="icon" href="img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="theme-color" content="#1E2125">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header id="hdr"><div class="wrap">
-<a class="brand" href="#top" aria-label="{esc(SITE['name'])}, back to top"><img src="img/logo-white-360.webp" width="360" height="90" alt=""></a>
+<a class="brand" href="#top" aria-label="{esc(SITE['name'])}, back to top"><img src="img/logo-colour-360.webp" width="360" height="90" alt=""></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav"><a href="#about">About us</a><a href="#corporate">Services</a><a href="#projects">Projects</a><a href="#villas">Villas</a><a href="#process">Process</a><a href="#contact">Contact us</a></nav>
 </div></header>
 
 <main id="top">
-<section class="hero">
-<img src="img/npci.webp" alt="" width="1019" height="624" fetchpriority="high">
+<section class="hero"><div class="wrap">
 <div>
-<h1><img class="wordmark" src="img/logo-white-720.webp" width="720" height="180" alt="Elite Interior &amp; Groups"></h1>
+<h1><img class="wordmark" src="img/logo-colour-720.webp" width="720" height="180" alt="Elite Interior &amp; Groups"></h1>
 <div class="tag">{SITE['tagline']}</div>
 <p class="sub">Commercial fit-out, civil and modular works for corporate offices across India, from first measurement to handover.</p>
 <a class="btn" href="#contact">Book a free site visit</a>
 </div>
-<span class="cap">NPCI, civil and interior works by Elite</span>
-</section>
+<figure><img src="img/npci.webp" alt="NPCI building, civil and interior works by Elite" width="1019" height="624" fetchpriority="high"><figcaption>NPCI, civil and interior works by Elite</figcaption></figure>
+</div></section>
 
 <section><div class="wrap">
 <div class="title"><em>One partner, many trades</em><h2>Why choose Elite?</h2></div>
