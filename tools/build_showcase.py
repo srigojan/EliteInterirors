@@ -46,7 +46,7 @@ WHY = [
 TILES = [
     ('workspace', 'Corporate offices', 'Workstations, cabins, collaboration areas', '#corporate'),
     ('boardroom', 'Training and meeting', 'Boardrooms, training rooms, conference spaces', '#projects'),
-    ('villa', 'Premium villas', 'Homes of 3,000 sq ft and above', '#villas'),
+    ('kitchen-tall', 'Premium villas', 'Homes of 3,000 sq ft and above', '#villas'),
 ]
 CORP = [
     ('workspace', 'Commercial fit-out', 'Complete office interiors: partitions, workstations, cabins and finishes.'),
@@ -64,8 +64,14 @@ PROJECTS = [  # from the company portfolio; areas are as reported there
     ('tncd', 'TNCD', 'Ceiling works', '8,000'),
     (None, 'UST', 'Painting and finishing', '8,000'),
 ]
-HOME = [('villa', 'Living and family rooms'), ('kitchen', 'Kitchens'), ('materials', 'Wardrobes and dressing'),
-        ('villa', 'Bedrooms'), ('kitchen', 'Dining spaces'), ('materials', 'Lighting and finishes')]
+HOME = [('tv-unit', 'Living rooms and TV units'), ('kitchen', 'Modular kitchens'), ('wardrobe', 'Wardrobes and storage'),
+        ('villa', 'Bedrooms'), ('kitchen-tall', 'Kitchen and utility storage'), ('materials', 'Lighting and finishes')]
+GALLERY = [  # recent corporate work photos from the client, Dec 2026 (no client names)
+    ('meeting-glass', 'Glass meeting room with hexagon privacy film', 'center 60%'),
+    ('round-boardroom', 'Round boardroom table with wood veneer finish', 'center'),
+    ('lounge', 'Breakout lounge with a feature ceiling', 'center'),
+    ('marble-counter', 'Fluted marble counter, during installation', 'center'),
+]
 STEPS = [('Discover and measure', 'Site visit, brief and detailed measurements.'),
          ('Plan and specify', 'Layouts, materials, drawings and an itemised BOQ.'),
          ('Construct and coordinate', 'Civil, modular, ceiling and services work on one schedule.'),
@@ -81,8 +87,11 @@ def project_cards():
         out.append(f'<article class="proj">{media}<div><h3>{esc(client)}</h3><p>{esc(scope)}</p><span>{area} sq ft</span></div></article>')
     return ''.join(out)
 
+def gallery():
+    return ''.join(f'<figure><img src="{pic(img)}" alt="{esc(cap)}" width="1200" height="800" loading="lazy" style="object-position:{pos}"><figcaption>{esc(cap)}</figcaption></figure>' for img, cap, pos in GALLERY)
+
 def cards(items):
-    return ''.join(f'<a class="svc" href="#contact"><img src="img/sample-{img}.svg" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
+    return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
 
 css = r'''
 :root{color-scheme:light dark;--dark:#1E2125;--bg:light-dark(#FFFFFF,#141518);--soft:light-dark(#F4F5F7,#1C1E22);
@@ -160,6 +169,12 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .svc span{display:block;padding:16px 20px 4px;font-weight:500;font-size:18px;border-top:3px solid var(--acc)}
 .svc small{display:block;padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .svcs.plain .svc span{padding-bottom:16px}
+.sub-h{text-align:center;font-size:clamp(24px,3vw,30px);margin:clamp(48px,6vw,72px) 0 24px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:15px;background:linear-gradient(180deg,transparent,rgba(12,13,16,.8))}
 /* projects */
 .projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .proj{border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06);display:flex;flex-direction:column}
@@ -223,7 +238,7 @@ footer .base{border-top:1px solid #2B2E33;margin-top:32px;padding-top:18px;displ
  header nav.open{display:flex}header nav a{border-bottom:1px solid #2B2E33;padding:14px 0}
  .menu{display:block}
  .why,.svcs,.projs{grid-template-columns:1fr 1fr}
- .vals{grid-template-columns:1fr}
+ .vals,.gal{grid-template-columns:1fr}
  .tiles,.contact{grid-template-columns:1fr}
  .tile{aspect-ratio:16/10}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -284,7 +299,7 @@ page = f'''<!DOCTYPE html>
 <section class="soft" style="padding-top:clamp(56px,7vw,90px)"><div class="wrap">
 <div class="title"><em>What we do</em><h2>Spaces we create</h2></div>
 <div class="tiles">{''.join(f'<a class="tile" href="{h}"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div></a>' for img, t, d, h in TILES)}</div>
-<p class="note">The villa image is a sample illustration until villa photos are available.</p>
+
 </div></section>
 
 <section class="who" id="about"><div class="wrap">
@@ -301,6 +316,8 @@ page = f'''<!DOCTYPE html>
 <section id="corporate"><div class="wrap">
 <div class="title"><em>What we deliver</em><h2>Corporate and commercial services</h2><p>Turnkey fit-outs of up to 20,000 sq ft and individual packages, anywhere in India, with phased and after-hours work for occupied offices.</p></div>
 <div class="svcs">{svc_cards(CORP)}</div>
+<h3 class="sub-h">Recent corporate work</h3>
+<div class="gal">{gallery()}</div>
 </div></section>
 
 <section class="soft" id="projects"><div class="wrap">
@@ -319,6 +336,7 @@ page = f'''<!DOCTYPE html>
 <section id="villas"><div class="wrap">
 <div class="title"><em>For homeowners</em><h2>Premium villa interiors</h2><p>Calm, considered rooms for villas of 3,000 sq ft and above, with joinery and finishes by specialist craftsmen we supervise on site.</p></div>
 <div class="svcs plain">{cards(HOME)}</div>
+<p class="note">Bedroom and lighting images are illustrations until more villa photos are available.</p>
 </div></section>
 
 <section class="soft" id="process"><div class="wrap">

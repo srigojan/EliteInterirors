@@ -74,6 +74,12 @@ header nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--acc)}
 .svc span{display:block;padding:16px 20px 4px;font-weight:500;font-size:18px;border-top:3px solid var(--acc)}
 .svc small{display:block;padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .svcs.plain .svc span{padding-bottom:16px}
+.sub-h{text-align:center;font-size:clamp(24px,3vw,30px);margin:clamp(48px,6vw,72px) 0 24px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-size:15px;background:linear-gradient(180deg,transparent,rgba(12,13,16,.8))}
 /* projects */
 .projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .proj{border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,24,32,.06);display:flex;flex-direction:column}
@@ -137,7 +143,7 @@ footer .base{border-top:1px solid #2B2E33;margin-top:32px;padding-top:18px;displ
  header nav.open{display:flex}header nav a{border-bottom:1px solid #2B2E33;padding:14px 0}
  .menu{display:block}
  .why,.svcs,.projs{grid-template-columns:1fr 1fr}
- .vals{grid-template-columns:1fr}
+ .vals,.gal{grid-template-columns:1fr}
  .tiles,.contact{grid-template-columns:1fr}
  .tile{aspect-ratio:16/10}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
