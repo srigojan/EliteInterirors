@@ -204,7 +204,8 @@ header nav a.nav-cta:hover { background: var(--bronze); }
   margin: 0 0 32px;
   font-weight: 400;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+.hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 600px; margin-bottom: 40px; }
+.hero-actions .btn, .cta-actions .btn { width: 100%; text-align: center; justify-content: center; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -525,7 +526,9 @@ header nav a.nav-cta:hover { background: var(--bronze); }
 .cta .eyebrow { color: var(--bronze-light); }
 .cta h2 { font-size: clamp(34px, 4.2vw, 50px); font-weight: 500; color: #fff; margin-bottom: 14px; }
 .cta p { color: var(--muted-light); max-width: 54ch; margin: 0 auto 30px; font-size: 17px; }
-.cta-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.cta-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 540px; margin: 0 auto; }
+@media (max-width: 560px), (min-width: 861px) and (max-width: 1100px) { .hero-actions { grid-template-columns: 1fr; max-width: 340px; } }
+@media (max-width: 560px) { .cta-actions { grid-template-columns: 1fr; max-width: 340px; } }
 
 /* Process Timeline */
 .steps {
