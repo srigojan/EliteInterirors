@@ -683,7 +683,9 @@ textarea { min-height: 106px; resize: vertical; }
   color: var(--ink);
 }
 .ok.show { display: block; }
-.ok-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.ok-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; justify-content: flex-start; padding-right: 150px; }
+@media (max-width: 960px) { .ok-actions { padding-right: 0; } }
+.foot-logo { width: 220px; height: auto; margin-bottom: 16px; }
 
 .note {
   font-size: 13px;
@@ -728,15 +730,15 @@ footer .base {
 /* Refined Floating WhatsApp Concierge Pill */
 .wa {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 16px;
+  bottom: 16px;
   z-index: 19;
   background: #14533C;
   color: #FFFFFF;
   text-decoration: none;
   border-radius: 999px;
-  min-height: 46px;
-  padding: 0 18px;
+  min-height: 42px;
+  padding: 0 15px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -768,6 +770,8 @@ footer .base {
   header nav.open { display: flex; }
   header nav a { border-bottom: 1px solid var(--line); padding: 14px 0; }
   header nav a.nav-cta { margin-top: 14px; text-align: center; border-bottom: 0; }
+  header nav a:not(.nav-cta)::after { display: none; }
+  header nav a:not(.nav-cta).on { color: var(--bronze); }
   .menu { display: inline-flex; align-items: center; }
 
   .hero .wrap { grid-template-columns: 1fr; }
