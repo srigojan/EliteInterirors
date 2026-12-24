@@ -40,6 +40,9 @@ ICON = {
     'person': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
     'layers': '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     'chat': '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    'pin': '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     'tool': '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/>',
 }
 def icon(k, size=44):
@@ -63,7 +66,7 @@ CORP = [
     ('npci', 'Civil and restoration', 'Masonry, waterproofing, toilet renovation and repair of existing spaces.'),
     ('materials', 'Modular and joinery', 'Reception desks, storage, pantry units and custom furniture.'),
     ('boardroom', 'Ceilings and acoustics', 'Gypsum, grid and baffle ceilings, wall cladding and acoustic panels.'),
-    ('tvs', 'Technical coordination', 'Electrical, lighting, plumbing, HVAC and life-safety works coordinated with the interior.'),
+    ('lounge', 'Technical coordination', 'Electrical, lighting, plumbing, HVAC and life-safety works coordinated with the interior.'),
     ('reception', 'Project execution', 'Site supervision, scheduling, quality checks and handover.'),
 ]
 PROJECTS = [  # from the company portfolio; only NPCI and TVS are shown (client decision, 24 Dec 2026)
@@ -77,8 +80,12 @@ STEPS = [('Discover and measure', 'Site visit, brief and detailed measurements.'
          ('Construct and coordinate', 'Civil, modular, ceiling and services work on one schedule.'),
          ('Review and hand over', 'Snag check, cleaning and a documented handover.')]
 
+SVC_OPTION = {'Commercial fit-out': 'Corporate office fit-out', 'Civil and restoration': 'Civil or renovation work',
+              'Modular and joinery': 'Modular and joinery', 'Ceilings and acoustics': 'Ceilings and finishes',
+              'Technical coordination': 'Corporate office fit-out', 'Project execution': 'Corporate office fit-out'}
+
 def svc_cards(items):
-    return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span><small>{d}</small></a>' for img, t, d in items)
+    return ''.join(f'<a class="svc" href="#contact" data-opt="{SVC_OPTION.get(t, "Corporate office fit-out")}" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><span>{t}</span><small>{d}</small><em class="go">Enquire about this &rarr;</em></a>' for img, t, d in items)
 
 def project_cards():
     out = []
@@ -98,7 +105,7 @@ def gallery():
     return ''.join(f'<figure><img src="{pic(img)}" alt="{esc(cap)}" width="1200" height="800" loading="lazy" style="object-position:{pos}"><figcaption>{esc(cap)}</figcaption></figure>' for img, cap, pos in GALLERY)
 
 def cards(items):
-    return ''.join(f'<a class="svc" href="#contact"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><span>{t}</span></a>' for img, t in items)
+    return ''.join(f'<a class="svc" href="#contact" data-opt="Villa" data-about="{esc(t)}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><span>{t}</span><em class="go">Enquire about this &rarr;</em></a>' for img, t in items)
 
 css = r'''
 :root{color-scheme:light;--dark:#0A3A8F;--bg:#FFFFFF;--soft:#F4F7FC;
@@ -123,17 +130,15 @@ section{padding:clamp(64px,9vw,110px) 0}
 .btn.light{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 /* header over hero */
-header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(255,255,255,.97);transition:box-shadow .25s}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .25s}
 header.solid{box-shadow:0 2px 14px rgba(10,58,143,.1)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:76px;color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{height:46px;width:auto}
 .brand{transition:opacity .25s}
-.brand b{font:600 22px/1 var(--serif);letter-spacing:.06em;display:block}
-.brand small{font-size:11px;letter-spacing:.08em;color:#C9CCD1;display:block}
 header nav{margin-left:auto;display:flex;gap:26px}
 header nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}
-header nav a:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc3)}
+header nav a:hover,header nav a.on{color:var(--acc);box-shadow:inset 0 -2px var(--acc3)}
 .menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;min-height:44px;padding:0 14px;font:inherit}
 /* hero */
 .hero{padding:120px 0 clamp(48px,6vw,80px);background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
@@ -141,6 +146,7 @@ header nav a:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc3)}
 .hero .wordmark{width:min(520px,100%);height:auto}
 .hero .tag{font:italic 600 clamp(26px,3.2vw,36px)/1.2 var(--serif);color:var(--acc);margin:22px 0 6px}
 .hero .tag::after{content:"";display:block;width:64px;height:2px;background:var(--acc3);margin:16px 0 22px}
+.hero h1.hl{font-size:clamp(22px,2.4vw,30px);line-height:1.25;color:var(--ink);margin:0 0 12px;max-width:26ch}
 .hero p.sub{color:var(--muted);max-width:46ch;margin:0 0 28px;font-size:18px}
 .hero figure{margin:0;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(10,58,143,.16);aspect-ratio:4/3}
 .hero figure img{width:100%;height:100%;object-fit:cover}
@@ -173,7 +179,9 @@ header nav a:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc3)}
 .svc:hover img{transform:scale(1.04)}
 .svc span{display:block;padding:16px 20px 4px;font-weight:500;font-size:18px;border-top:3px solid var(--acc)}
 .svc small{display:block;padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.svcs.plain .svc span{padding-bottom:16px}
+.svcs.plain .svc span{padding-bottom:4px}
+.svc .go{display:block;padding:0 20px 16px;font:normal 500 14px var(--sans);color:var(--acc)}
+.svc:hover .go{text-decoration:underline}
 .sub-h{text-align:center;font-size:clamp(24px,3vw,30px);margin:clamp(48px,6vw,72px) 0 24px}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .gal figure{margin:0;border-radius:6px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(10,58,143,.06)}
@@ -237,6 +245,7 @@ footer a{color:var(--acc);text-decoration:none}
 footer h4{color:var(--ink);font:600 16px var(--sans);margin:0 0 10px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 footer .base{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.wa svg{margin-right:8px}
 .wa{position:fixed;right:18px;bottom:18px;z-index:9;background:#1F9D55;color:#fff;text-decoration:none;border-radius:28px;min-height:52px;padding:0 20px;display:flex;align-items:center;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 @media(max-width:900px){
  header nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;box-shadow:0 10px 20px rgba(10,58,143,.1);flex-direction:column;gap:0;padding:6px 20px 16px}
@@ -245,7 +254,7 @@ footer .base{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;d
  .why,.svcs,.projs{grid-template-columns:1fr 1fr}
  .vals,.gal{grid-template-columns:1fr}
  .tiles,.contact{grid-template-columns:1fr}
- .hero .wrap{grid-template-columns:1fr;text-align:center}.hero .wordmark{margin:0 auto}.hero .tag::after{margin:16px auto 22px}.hero p.sub{margin:0 auto 28px}
+ .hero .wrap{grid-template-columns:1fr;text-align:center}.hero .wordmark{margin:0 auto}.hero .tag::after{margin:16px auto 22px}.hero p.sub,.hero h1.hl{margin-left:auto;margin-right:auto}
  .tile{aspect-ratio:16/10}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  .steps li:nth-child(2)::before{display:none}
@@ -253,10 +262,11 @@ footer .base{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;d
  footer .cols{grid-template-columns:1fr}
 }
 @media(max-width:560px){
+ .wa{width:52px;height:52px;padding:0;justify-content:center;font-size:0;border-radius:50%}.wa svg{width:26px;height:26px;margin:0}
+ footer{padding-bottom:90px}
  .why,.svcs,.projs{grid-template-columns:1fr}
  .formwrap form{grid-template-columns:1fr}
  .steps{grid-template-columns:1fr}.steps li::before{display:none}
- .brand small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -270,8 +280,11 @@ page = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(SITE['name'])} | Commercial fit-out and premium villa interiors across India</title>
-<meta name="claude:search" content="One-page website preview for an interior design firm in Chennai, in an image-led style: full-screen hero, icon feature cards, tall image tiles for Corporate, Commercial and Villas, a services grid, process steps and a consultation form.">
 <meta name="description" content="Turnkey corporate office interiors and premium villa interiors across India, delivered from Chennai.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(SITE['name'])} | Commercial fit-out and premium villa interiors">
+<meta property="og:description" content="Commercial fit-out, civil and modular works for corporate offices across India, and premium villa interiors. Based in Chennai.">
+<meta property="og:image" content="https://{SITE['domain']}/img/round-boardroom.webp">
 <link rel="icon" href="img/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,12 +301,13 @@ page = f'''<!DOCTYPE html>
 <main id="top">
 <section class="hero"><div class="wrap">
 <div>
-<h1><img class="wordmark" src="img/logo-colour-720.webp" width="720" height="180" alt="Elite Interior &amp; Groups"></h1>
+<img class="wordmark" src="img/logo-colour-720.webp" width="720" height="180" alt="Elite Interior &amp; Groups">
 <div class="tag">{SITE['tagline']}</div>
-<p class="sub">Commercial fit-out, civil and modular works for corporate offices across India, from first measurement to handover.</p>
+<h1 class="hl">Commercial fit-out and premium villa interiors across India</h1>
+<p class="sub">Civil, modular, ceiling and finishing works for corporate offices, from first measurement to handover.</p>
 <a class="btn" href="#contact">Book a free site visit</a>
 </div>
-<figure><img src="img/npci.webp" alt="NPCI building, civil and interior works by Elite" width="1019" height="624" fetchpriority="high"><figcaption>NPCI, civil and interior works by Elite</figcaption></figure>
+<figure><img src="img/round-boardroom.webp" alt="Round boardroom table with wood veneer finish" width="1280" height="590" fetchpriority="high"><figcaption>Boardroom interior by Elite</figcaption></figure>
 </div></section>
 
 <section><div class="wrap">
@@ -303,7 +317,7 @@ page = f'''<!DOCTYPE html>
 
 <section class="soft" style="padding-top:clamp(56px,7vw,90px)"><div class="wrap">
 <div class="title"><em>What we do</em><h2>Spaces we create</h2></div>
-<div class="tiles">{''.join(f'<a class="tile" href="{h}"><img src="{pic(img)}" alt="" width="1200" height="800" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div></a>' for img, t, d, h in TILES)}</div>
+<div class="tiles">{''.join(f'<a class="tile" href="{h}"><img src="{pic(img)}" alt="{esc(t)}" width="1200" height="800" loading="lazy"><div><h3>{t}</h3><p>{d}</p></div></a>' for img, t, d, h in TILES)}</div>
 
 </div></section>
 
@@ -326,13 +340,12 @@ page = f'''<!DOCTYPE html>
 <section class="soft" id="projects"><div class="wrap">
 <div class="title"><em>Selected work</em><h2>Our corporate projects</h2><p>Civil and interior fit-out work delivered for leading companies in Chennai.</p></div>
 <div class="projs">{project_cards()}</div>
-<div class="total"><b>29,000 sq ft</b><span>of commercial interiors delivered across these two projects</span></div>
-<p class="note">Areas as reported in the company portfolio.</p>
+<div class="total"><b>15 years</b><span>of commercial fit-out experience behind every project, including 29,000 sq ft for NPCI and TVS</span></div>
 <h3 class="sub-h">Recent corporate work</h3>
 <div class="gal">{gallery()}</div>
 </div></section>
 
-<section class="cta"><img src="img/round-boardroom.webp" alt="" width="1280" height="590" loading="lazy"><div class="wrap">
+<section class="cta"><img src="img/lounge.webp" alt="" width="1280" height="590" loading="lazy"><div class="wrap">
 <h2>Tell us about your office or villa</h2>
 <p>Share the space, the size and the date you need it ready. We reply within one working day.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px"><a class="btn" href="tel:{SITE['phone_raw']}">Call {SITE['phone']}</a><a class="btn light" href="{SITE['whatsapp']}">WhatsApp us</a></div>
@@ -352,7 +365,7 @@ page = f'''<!DOCTYPE html>
 <section id="contact"><div class="wrap">
 <div class="title"><em>Free consultation</em><h2>Book a site visit</h2></div>
 <div class="formwrap">
-<img src="img/kitchen.webp" alt="" width="1080" height="590" loading="lazy">
+<img src="img/meeting-glass.webp" alt="" width="960" height="1280" loading="lazy">
 <form id="enq" novalidate>
 <h3>Get a free design consultation</h3>
 <label>Name<input id="s-name" required autocomplete="name"></label>
@@ -362,14 +375,15 @@ page = f'''<!DOCTYPE html>
 <label>City<input id="s-city" required autocomplete="address-level2"></label>
 <label class="full">Space<select id="s-type" required><option value="">Choose one</option><option>Corporate office fit-out</option><option>Civil or renovation work</option><option>Modular and joinery</option><option>Ceilings and finishes</option><option>Villa</option></select></label>
 <label class="full">Message<textarea id="s-msg"></textarea></label>
+<p class="full note" style="text-align:left;margin:0">We only use your details to reply to your enquiry and arrange a site visit.</p>
 <div class="full"><button class="btn" type="submit">Submit</button></div>
 <p class="ok" id="ok" role="status">Thank you. This is a preview, so nothing was sent. On the live site your enquiry goes to {SITE['email']}.</p>
 </form>
 </div>
 <div class="contact" style="margin-top:48px">
-<div>{icon('person', 36)}<h3>Call or WhatsApp</h3><p><a href="tel:{SITE['phone_raw']}">{SITE['phone']}</a></p></div>
-<div>{icon('doc', 36)}<h3>Email</h3><p><a href="mailto:{SITE['email']}">{SITE['email']}</a></p></div>
-<div>{icon('workshop', 36)}<h3>Visit our studio</h3><p>Medavakkam, Chennai 600100<br><a href="{SITE['maps']}">Open in Google Maps</a></p></div>
+<div>{icon('phone', 36)}<h3>Call or WhatsApp</h3><p><a href="tel:{SITE['phone_raw']}">{SITE['phone']}</a></p></div>
+<div>{icon('mail', 36)}<h3>Email</h3><p><a href="mailto:{SITE['email']}">{SITE['email']}</a></p></div>
+<div>{icon('pin', 36)}<h3>Visit our studio</h3><p>Medavakkam, Chennai 600100<br><a href="{SITE['maps']}">Open in Google Maps</a></p></div>
 </div>
 </div></section>
 </main>
@@ -378,17 +392,20 @@ page = f'''<!DOCTYPE html>
 <div class="cols">
 <div><h4>{esc(SITE['name'])}</h4><p>{esc(SITE['tagline'])} Commercial fit-out, civil and modular works since 2021.</p></div>
 <div><h4>Contact</h4><ul><li><a href="tel:{SITE['phone_raw']}">{SITE['phone']}</a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li><a href="mailto:{SITE['support']}">{SITE['support']}</a></li></ul></div>
-<div><h4>Studio</h4><p>{esc(SITE['address'])}</p></div>
+<div><h4>Studio</h4><p>{esc(SITE['address'])}</p><h4 style="margin-top:18px">Explore</h4><p><a href="#about">About us</a> &middot; <a href="#corporate">Services</a> &middot; <a href="#projects">Projects</a> &middot; <a href="#villas">Villas</a> &middot; <a href="#contact">Contact</a></p></div>
 </div>
 <div class="base"><span>&copy; 2026 {esc(SITE['name'])}</span><span>GSTIN {SITE['gst']}</span></div>
 </div></footer>
-<a class="wa" href="{SITE['whatsapp']}" aria-label="Chat on WhatsApp">WhatsApp</a>
+<a class="wa" href="{SITE['whatsapp']}" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 1.8.8c-.2 1.2-1.2 1.9-2.3 1.7C11 14.8 9.2 13 8.7 10.1c-.2-1.1.5-2.1 1.7-2.3l.8 1.8z"/></svg>WhatsApp</a>
 <script>{{
 const h=document.getElementById('hdr'),b=document.getElementById('menu'),n=document.getElementById('nav');
 const on=()=>h.classList.toggle('solid',scrollY>40);addEventListener('scroll',on,{{passive:true}});on();
 b.addEventListener('click',()=>{{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);h.classList.add('solid')}});
 n.addEventListener('click',e=>{{if(e.target.tagName==='A'){{n.classList.remove('open');b.setAttribute('aria-expanded','false')}}}});
 const f=document.getElementById('enq'),ok=document.getElementById('ok');
+document.querySelectorAll('a[data-opt]').forEach(a=>a.addEventListener('click',()=>{{document.getElementById('s-type').value=a.dataset.opt;const m=document.getElementById('s-msg');if(!m.value)m.value='Enquiry about: '+a.dataset.about+'. '}}));
+const links=[...n.querySelectorAll('a[href^="#"]')],secs=links.map(l=>document.querySelector(l.getAttribute('href'))).filter(Boolean);
+const spy=()=>{{let cur=null;for(const sct of secs){{if(sct.getBoundingClientRect().top<120)cur=sct}}links.forEach(l=>l.classList.toggle('on',!!cur&&l.getAttribute('href')==='#'+cur.id))}};addEventListener('scroll',spy,{{passive:true}});spy();
 f.addEventListener('submit',e=>{{e.preventDefault();if(!f.reportValidity())return;/* PLACEHOLDER: connect to enquiry endpoint at launch */ok.style.display='block';f.reset()}});
 }}</script>
 {hot}
@@ -407,6 +424,13 @@ def stamp(m):
         return m.group(0)
     h = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
     return f'{attr}="{path}?v={h}"'
+from PIL import Image
+def dims(m):
+    tag = m.group(0); src = re.search(r'src="(img/[^"?]+)"', tag)
+    if not src or not src.group(1).endswith('.webp'): return tag
+    w, hh = Image.open(os.path.join(OUT, src.group(1))).size
+    return re.sub(r'height="\d+"', f'height="{hh}"', re.sub(r'width="\d+"', f'width="{w}"', tag))
+page = re.sub(r'<img [^>]+>', dims, page)
 page = re.sub(r'(src|href)="((?:img/[^"?]+)|style\.css)"', stamp, page)
 open(os.path.join(OUT, 'index.html'), 'w').write(page)
 print('built showcase')
